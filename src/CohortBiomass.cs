@@ -773,11 +773,11 @@ namespace Landis.Extension.Succession.NECN
             if (!SpeciesData.Grass[cohort.Species] &&
                 cohort.Data.Biomass > ComputeGrassBiomass(site) * grassThresholdMultiplier)
             {
-                monthly_cumulative_LAI = SiteVars.MonthlyLAI_Trees[site][Main.Month];
+                monthly_cumulative_LAI = SiteVars.SiteTreeLAI[site];   // was the running sum MonthlyLAI_Trees (cohort-order dependent)
             }
             else
             {
-                monthly_cumulative_LAI = SiteVars.MonthlyLAI_Trees[site][Main.Month] + SiteVars.MonthlyLAI_GrassesLastMonth[site]; // Chihiro, 2021.03.30: tentative. trees + grass layer
+                monthly_cumulative_LAI = SiteVars.SiteTreeLAI[site] + SiteVars.MonthlyLAI_GrassesLastMonth[site]; // Chihiro, 2021.03.30: tentative. trees + grass layer
             }
 
             var k = SpeciesData.CompetitionIndex[cohort.Species];
